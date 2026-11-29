@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121A3A">
+<style>:root{color-scheme:light}html,body{margin:0}body{font-family:system-ui,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>English Pro - Inglés para Programadores</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap">
+<style>
+/* Layout: columna de celular centrada (máx. 520px). Barra superior navy, tarjetas claras, navegación inferior de 5 pestañas y pantallas de práctica a pantalla completa. */
+:root{
+  --bg:#F3F1FF;--card:#FFFFFF;--ink:#141A3C;--mut:#5A6189;
+  --vio:#6A3DF0;--btn:#6A3DF0;--soft:#ECE8FF;--navy:#121A3A;
+  --cy:#1FA8D6;--cy-soft:#DDF5FD;--line:#DFDAF5;
+  --good:#0F8A55;--good-bg:#DDF6EA;--bad:#D6383F;--bad-bg:#FDE5E6;
+  --disp:'Sora',system-ui,sans-serif;--body:'Nunito Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1030;--card:#151C47;--ink:#EEF0FF;--mut:#A9AFD6;--vio:#9B7BFF;--soft:#212A66;
+  --cy:#4FD1F5;--cy-soft:#12384C;--line:#2A3472;--good:#43D699;--good-bg:#12382B;--bad:#FF7479;--bad-bg:#47202A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1030;--card:#151C47;--ink:#EEF0FF;--mut:#A9AFD6;--vio:#9B7BFF;--soft:#212A66;
+  --cy:#4FD1F5;--cy-soft:#12384C;--line:#2A3472;--good:#43D699;--good-bg:#12382B;--bad:#FF7479;--bad-bg:#47202A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;padding-inline:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:60}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.2}
+h2{font-size:1.35rem}h3{font-size:1.05rem}
+p{margin:0}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.s{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);color:#fff}
+.bar-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.logo{width:38px;height:38px;border-radius:10px;flex:none}
+.ttl{display:flex;flex-direction:column;min-width:0;flex:1}
+.ttl b{font-family:var(--disp);font-size:1rem;letter-spacing:.01em}
+.ttl span{font-size:.72rem;color:#B9C0F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px}
+.chip{display:flex;align-items:center;gap:4px;background:#232C5E;border-radius:99px;padding:4px 10px;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.chip .ic{width:16px;height:16px}
+.chip.f .ic{color:#FFB547}.chip.p .ic{color:#4FD1F5}
+
+.wrap{max-width:520px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 100px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.lead{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrapr{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:.9rem}
+.btn{background:var(--btn);color:#fff;font-weight:800;border-radius:14px;padding:12px 18px;min-height:46px;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.cy{background:var(--cy);color:#0B1030}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:.9rem;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ibtn{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ibtn.on{background:var(--bad);color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(214,56,63,.25)}}
+.lnk{color:var(--vio);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 0;text-align:left}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--cy-soft);color:var(--cy);border-radius:99px;padding:3px 10px}
+
+/* home */
+.goal{display:flex;gap:16px;align-items:center}
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--soft)}.ring .fg{stroke:var(--vio);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .5s}
+.ring text{font-family:var(--disp);font-weight:800;font-size:19px;fill:var(--ink)}
+.switch{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--btn)}.sw.on::after{transform:translateX(18px)}
+.banner{background:var(--navy);color:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.banner .btn{align-self:flex-start}
+details.lvl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+details.lvl summary{list-style:none;padding:14px 16px;display:flex;gap:12px;align-items:center;cursor:pointer}
+details.lvl summary::-webkit-details-marker{display:none}
+.lk{width:46px;height:46px;border-radius:14px;background:var(--btn);color:#fff;font-family:var(--disp);font-weight:800;display:grid;place-items:center;flex:none}
+.bar2{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar2 i{display:block;height:100%;background:var(--cy);border-radius:99px}
+.lessons{display:flex;flex-direction:column;gap:8px;padding:0 16px 16px}
+.les{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.les .ok{color:var(--good)}
+
+/* tabs bar */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.nav-in{display:flex;width:100%;max-width:520px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:var(--mut);font-size:.72rem;font-weight:700;border-radius:12px}
+.nav button.on{color:var(--vio)}
+.nav button.on .ic{stroke-width:2.6}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ov-in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-height:100%}
+.ov-top{display:flex;align-items:center;gap:12px}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--btn);border-radius:99px;transition:width .3s}
+.big{font-family:var(--disp);font-size:1.35rem;font-weight:700;line-height:1.3}
+.en{font-family:var(--disp);font-size:1.25rem;font-weight:600;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
+.opt b{width:28px;height:28px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-family:var(--disp);flex:none}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb{border-radius:14px;padding:12px 14px;font-weight:800}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.enline{display:flex;align-items:center;gap:10px;font-weight:700}
+
+/* answer box */
+.ans{display:flex;flex-direction:column;gap:10px}
+.live{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;font-weight:700;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:4px 6px;align-content:flex-start}
+.live .ph{color:var(--mut);font-weight:600}
+.w{padding:1px 7px;border-radius:8px}
+.w.ok{background:var(--good-bg);color:var(--good)}
+.w.bad{background:var(--bad-bg);color:var(--bad);text-decoration:underline wavy;text-underline-offset:3px}
+.dots{color:var(--mut)}
+.arow{display:flex;gap:8px}
+.inp,.ta{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:11px 12px;min-height:46px}
+.ta{width:100%;min-height:150px;resize:vertical;flex:none}
+.inp:focus,.ta:focus{border-color:var(--vio);outline:none}
+.micnote{color:var(--mut);font-size:.85rem}
+.ans.lock .inp,.ans.lock .mic,.ans.lock .go{pointer-events:none;opacity:.55}
+
+/* call */
+.ov.dark{background:radial-gradient(120% 80% at 50% 0%,#2A1C78 0%,#121A3A 55%,#0B1030 100%);color:#fff}
+.ov.dark .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.ov.dark .live{border-color:rgba(255,255,255,.25)}
+.ov.dark .inp{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.ov.dark .mut,.ov.dark .micnote,.ov.dark .live .ph{color:#B9C0F0}
+.ov.dark .ibtn{background:rgba(255,255,255,.14)}
+.ov.dark .lnk{color:#8FE3FF}
+.ov.dark .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.ov.dark .w.ok{background:#12382B;color:#43D699}.ov.dark .w.bad{background:#47202A;color:#FF8C90}
+.ctop{display:flex;align-items:center;gap:12px}
+.av{width:54px;height:54px;border-radius:50%;background:var(--cy);color:#0B1030;font-family:var(--disp);font-weight:800;font-size:1.3rem;display:grid;place-items:center;flex:none}
+.av.ring-a{animation:pulse2 1.4s infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 14px rgba(79,209,245,.2)}}
+.tm{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;background:rgba(255,255,255,.12);border-radius:99px;padding:4px 12px}
+.bub{background:rgba(255,255,255,.1);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.hang{background:#D6383F;color:#fff;font-weight:800;border-radius:14px;padding:12px;min-height:46px}
+.ringbtns{display:flex;gap:18px;justify-content:center;margin-top:10px}
+.round{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.round.g{background:#12A26A}.round.r{background:#D6383F}
+.pbadge{display:inline-flex;gap:8px;align-items:center;background:#FFB547;color:#2B1B00;font-weight:800;border-radius:99px;padding:6px 14px;align-self:flex-start}
+.fix{font-family:var(--disp);font-size:1.2rem;font-weight:600;background:var(--good-bg);color:var(--good);border-radius:14px;padding:12px 14px}
+.said{border:2px dashed rgba(255,255,255,.25);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 6px}
+.meter{display:flex;flex-direction:column;gap:4px}
+.meter .top{display:flex;justify-content:space-between;font-weight:800}
+.meter .tr{height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.meter .tr i{display:block;height:100%;border-radius:99px}
+.todo{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+
+/* misc */
+.toast{position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 66px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:496px;margin:0 auto;background:var(--navy);color:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(8,10,40,.35);animation:drop .35s}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}}
+.toast .round{width:44px;height:44px;flex:none}
+.cardlist{display:flex;flex-direction:column;gap:10px}
+.word{display:flex;flex-direction:column;gap:6px}
+.wt{font-family:var(--disp);font-size:1.5rem;font-weight:800}
+.ex{background:var(--bg);border-radius:12px;padding:10px 12px}
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.subtabs button{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:800;font-size:.9rem}
+.subtabs button.on{background:var(--btn);color:#fff}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:800;font-size:.9rem}
+.out{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;white-space:pre-wrap;word-break:break-word}
+.hoop-hero{background:var(--navy);color:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.hoop-hero .ic{width:44px;height:44px;color:var(--cy);flex:none}
+.phrase{display:flex;align-items:center;gap:10px}
+.phrase .t{flex:1;min-width:0}
+.phrase b{font-family:var(--disp);font-size:1.05rem}
+.dim{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="appicon" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#6A3DF0"/>
+    <path d="M10 64c0-14 9-19 22-19s22 5 22 19z" fill="#FFFFFF"/>
+    <path d="M25 45l7 8 7-8z" fill="#E4DDFF"/>
+    <path d="M29.5 47h5l-1 4.5h-3z" fill="#3B1AA8"/>
+    <path d="M30 51.5h4L36 63l-4 1-4-1z" fill="#3B1AA8"/>
+    <rect x="28" y="36" width="8" height="9" rx="3" fill="#E9B98F"/>
+    <circle cx="32" cy="27" r="10.5" fill="#F2C9A5"/>
+    <path d="M21.5 26c-1-9 6-12.5 12-11.5 5 .8 8.5 4.5 9 11.5-2-3.5-5-5.5-9.5-5.5-5 0-8 2-11.5 5.5z" fill="#1B1F3B"/>
+  </symbol>
+</svg>
+
+<div id="toast" class="toast" hidden></div>
+<header class="bar"><div class="bar-in">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#appicon"/></svg>
+  <div class="ttl"><b>English Pro</b><span>Inglés para Programadores</span></div>
+  <div id="chips" class="chips"></div>
+</div></header>
+<main id="view" class="wrap"></main>
+<nav id="nav" class="nav"><div class="nav-in" id="navin"></div></nav>
+<div id="ov" class="ov" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var LS='epro-v1';
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){return new Date().toLocaleDateString('sv-SE')}
+function yday(){return new Date(Date.now()-864e5).toLocaleDateString('sv-SE')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* ---------- estado ---------- */
+function defaults(){return {name:'Maxi',points:0,streak:0,last:'',dayDate:'',dayPts:0,done:{},saved:[],offers:[],bus:false,reports:[],remind:true,lastPractice:'',
+  cv:{headline:'QA Tester | Manual Testing | Salesforce Agentforce | Looking for remote jobs',city:'Mendoza, Argentina',skills:'Manual Testing, Test Cases, Bug Reporting, Jira, Salesforce Agentforce (in training)'}}}
+var S=defaults();
+try{var raw=localStorage.getItem(LS);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function dayPts(){return S.dayDate===today()?S.dayPts:0}
+function streakNow(){return (S.last===today()||S.last===yday())?S.streak:0}
+function addPts(n){var t=today();if(S.dayDate!==t){S.dayDate=t;S.dayPts=0}
+  if(S.last!==t){S.streak=(S.last===yday())?S.streak+1:1;S.last=t}
+  S.points+=n;S.dayPts+=n;save();chips()}
+function chips(){$('#chips').innerHTML='<span class="chip f" title="Racha de días">'+ic('fire')+streakNow()+'</span><span class="chip p" title="Puntos">'+ic('star')+S.points+'</span>'}
+
+/* ---------- iconos ---------- */
+var P={
+ home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ book:'<path d="M5 4h13a1 1 0 0 1 1 1v14H6a1 1 0 0 0-1 1zM5 20V4"/><path d="M9 8h6"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 10.8 0 12.8M18.4 5.6c-3 3-3 10.8 0 12.8"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+ pause:'<path d="M8 5v14M16 5v14"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ end:'<path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a10 10 0 0 0-7 0V15l-3 1.5z"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
+};
+function ic(n,c){return '<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'}
+
+/* ---------- texto ---------- */
+function norm(t){var s=String(t).toLowerCase().replace(/[’‘`]/g,"'");
+  s=s.replace(/won't/g,'will not').replace(/can't/g,'can not').replace(/let's/g,'let us').replace(/it's/g,'it is').replace(/that's/g,'that is')
+     .replace(/(\w+)n't/g,'$1 not').replace(/'m/g,' am').replace(/'re/g,' are').replace(/'ve/g,' have').replace(/'ll/g,' will').replace(/'d/g,' would').replace(/'s/g,'');
+  return s.replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function toks(t){var n=norm(t);return n?n.split(' '):[]}
+function lcs(u,e){var n=u.length,m=e.length,d=[],i,j;for(i=0;i<=n;i++){d.push(new Array(m+1).fill(0))}
+  for(i=1;i<=n;i++)for(j=1;j<=m;j++)d[i][j]=u[i-1]===e[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  var mask=new Array(n).fill(false);i=n;j=m;
+  while(i>0&&j>0){if(u[i-1]===e[j-1]){mask[i-1]=true;i--;j--}else if(d[i-1][j]>=d[i][j-1])i--;else j--}
+  return {mask:mask,len:d[n][m]}}
+function wspan(w,ok){return '<span class="w '+(ok?'ok':'bad')+'">'+esc(w)+'</span>'}
+function markExp(text,exp){var u=toks(text),e=toks(exp),r=lcs(u,e);
+  return {html:u.map(function(w,i){return wspan(w,r.mask[i])}).join(' '),ratio:e.length?r.len/e.length:0}}
+var COMMON='i you he she it we they a an the and or but so to of in on at for with from by as is am are was were be been do does did not no yes can could will would should have has had my your our his her its this that these those there here what when where why how who which please thanks thank hello hi good morning afternoon sure okay ok well very more some any all about after before today yesterday tomorrow now then if also just like want need know think see tell help make let us me us them into out up down over under again soon later right now one two three four five'.split(' ');
+function markKnown(text,known){var u=toks(text),good=0;
+  var html=u.map(function(w){var ok=known.has(w);if(ok)good++;return wspan(w,ok)}).join(' ');
+  return {html:html,good:good,total:u.length,bad:u.filter(function(w){return !known.has(w)})}}
+
+/* ---------- voz ---------- */
+function say(text,rate){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate||.92;
+  var v=speechSynthesis.getVoices().filter(function(v){return /^en[-_]US/i.test(v.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+var Mic={d:null,cur:null,state:'idle'};
+function micReady(){$$('.mic').forEach(function(b){b.hidden=!Mic.d});var m=$('#micstat');if(m)m.innerHTML=micText()}
+function micText(){return Mic.d?'Micrófono listo: tocá el ícono del micrófono para hablar.':'No se pudo activar el micrófono. Escribí tus respuestas y leelas en voz alta: igual sirve.'}
+function hookDictation(d){if(!d)return;Mic.d=d;
+  d.onPartial(function(e){if(Mic.cur)Mic.cur.partial(e.text)});
+  d.onFinal(function(e){if(Mic.cur)Mic.cur.final(e.text)});
+  d.onState(function(e){Mic.state=e.state;if(Mic.cur)Mic.cur.state(e)});micReady()}
+/* Dictado en la app de Android: plugin nativo de Capacitor, o el del navegador como alternativa */
+function nativeDictation(){
+  var cbP=function(){},cbF=function(){},cbS=function(){},act=false,last='';
+  function setState(s,r){act=(s!=='idle');cbS({state:s,reason:r})}
+  function flush(){var t=last;last='';cbP({text:''});if(t)cbF({text:' '+t})}
+  var N=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition;
+  if(N){
+    N.addListener('partialResults',function(e){var m=e&&e.matches&&e.matches[0];if(m){last=m;cbP({text:m})}});
+    N.addListener('listeningState',function(e){if(e&&e.status==='stopped'&&act){flush();setState('idle','stopped')}});
+    return {active:function(){return act},onPartial:function(f){cbP=f},onFinal:function(f){cbF=f},onState:function(f){cbS=f},
+      start:function(){setState('starting');
+        return N.requestPermissions().then(function(p){
+          if(p&&p.speechRecognition&&p.speechRecognition!=='granted'){setState('idle','not_granted');throw {code:'not_granted'}}
+          return N.start({language:'en-US',maxResults:1,partialResults:true,popup:false})
+        }).then(function(){if(act)setState('listening')}).catch(function(e){
+          if(!e||e.code!=='not_granted'){setState('idle','upstream_error');throw {code:'upstream_error'}}throw e})},
+      stop:function(){return Promise.resolve(N.stop()).then(function(){if(act){flush();setState('idle','stopped')}}).catch(function(){setState('idle','stopped')})}}}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;var rec=null;
+  return {active:function(){return act},onPartial:function(f){cbP=f},onFinal:function(f){cbF=f},onState:function(f){cbS=f},
+    start:function(){return new Promise(function(res,rej){try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;setState('starting');
+      rec.onstart=function(){setState('listening');res()};
+      rec.onresult=function(ev){var t='',fin='';for(var i=ev.resultIndex;i<ev.results.length;i++){var r=ev.results[i];if(r.isFinal)fin+=r[0].transcript;else t+=r[0].transcript}
+        if(t)cbP({text:t});if(fin){cbP({text:''});cbF({text:' '+fin})}};
+      rec.onerror=function(ev){var c=(ev.error==='not-allowed'||ev.error==='service-not-allowed')?'not_granted':'upstream_error';setState('idle',c);rej({code:c})};
+      rec.onend=function(){if(act)setState('idle','stopped')};
+      rec.start()}catch(e){setState('idle','upstream_error');rej({code:'upstream_error'})}})},
+    stop:function(){try{if(rec)rec.stop()}catch(e){}return Promise.resolve()}}}
+try{if(window.claude&&claude.use){claude.use('dictation').then(hookDictation).catch(function(){})}else{hookDictation(nativeDictation())}}catch(e){}
+function micMsg(c){return {not_granted:'No diste permiso al micrófono. Podés escribir la frase.',unavailable:'El micrófono no está disponible para inglés acá. Escribí la frase.',rate_limited:'Probá de nuevo en un momento.',dismissed:'Tocá el micrófono otra vez cuando quieras.'}[c]||'No pude escuchar. Escribí la frase.'}
+
+/* caja de respuesta: escribir o hablar, con marcado en verde/rojo */
+function ansBox(cfg){
+  var el=document.createElement('div');el.className='ans';
+  el.innerHTML='<div class="live" aria-live="polite"><span class="ph">'+esc(cfg.live||'Lo que digas o escribas aparece acá')+'</span></div>'+
+   '<div class="arow"><input class="inp" type="text" placeholder="'+esc(cfg.ph||'Escribí en inglés')+'" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send">'+
+   (cfg.mic===false?'':'<button type="button" class="ibtn mic" aria-label="Hablar" '+(Mic.d?'':'hidden')+'>'+ic('mic')+'</button>')+
+   '<button type="button" class="btn go">'+esc(cfg.btn||'Enviar')+'</button></div><p class="micnote" hidden></p>';
+  var live=$('.live',el),inp=$('.inp',el),mic=$('.mic',el),go=$('.go',el),note=$('.micnote',el),base='';
+  function show(t,part){t=t.trim();live.innerHTML=t?cfg.mark(t)+(part?'<span class="dots">…</span>':''):'<span class="ph">…</span>'}
+  var me={partial:function(t){show(base+' '+t,true)},final:function(t){base=(base+t).replace(/^\s+/,'');inp.value=base;show(base)},
+    state:function(e){if(mic)mic.classList.toggle('on',e.state==='listening'||e.state==='starting');
+      if(e.state==='idle'&&e.reason&&{not_granted:1,unavailable:1,upstream_error:1,rate_limited:1}[e.reason]){note.hidden=false;note.textContent=micMsg(e.reason)}}};
+  inp.addEventListener('input',function(){base=inp.value;live.textContent=base||'…'});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go.click()}});
+  if(mic)mic.addEventListener('click',function(){if(!Mic.d)return;
+    if(Mic.d.active()&&Mic.cur===me){Mic.d.stop().catch(function(){});return}
+    Mic.cur=me;base=inp.value.trim();note.hidden=true;
+    Mic.d.start({language:'en'}).catch(function(err){note.hidden=false;note.textContent=micMsg(err&&err.code)})});
+  go.addEventListener('click',function(){var t=(inp.value||base).trim();if(!t)return;
+    if(Mic.d&&Mic.d.active()&&Mic.cur===me)Mic.d.stop().catch(function(){});
+    live.innerHTML=cfg.mark(t);el.classList.add('lock');cfg.submit(t)});
+  el.unlock=function(){el.classList.remove('lock');inp.value='';base='';inp.focus()};
+  el.lock=function(){el.classList.add('lock')};
+  return el}
+
+/* ---------- datos: niveles (Módulo 1) ---------- */
+var LV=[
+{k:'A1',t:'Primeros pasos',d:'Presentarte, explicar un bug simple y palabras básicas de QA',ls:[
+ ['Presentarse',[["Hola, soy Maxi. Soy tester de QA.","Hi, I'm Maxi. I'm a QA Tester."],["Vivo en Mendoza, Argentina.","I live in Mendoza, Argentina."],["Estoy estudiando testing.","I'm studying testing."],["Mucho gusto en conocerte.","Nice to meet you."]]],
+ ['Explicar un bug',[["Encontré un bug en la página de login.","I found a bug in the login page."],["El botón no funciona.","The button doesn't work."],["La página no carga.","The page doesn't load."],["Aparece un mensaje de error.","An error message appears."]]],
+ ['Vocabulario de QA',[["Esto es un caso de prueba.","This is a test case."],["Voy a probar la aplicación.","I'm going to test the app."],["El test pasó.","The test passed."],["El test falló.","The test failed."]]]]},
+{k:'A2',t:'Rutina de trabajo',d:'Daily meeting, mensajes cortos y cómo reportar problemas',ls:[
+ ['Daily Meeting',[["Ayer probé el formulario de registro.","Yesterday I tested the sign-up form."],["Hoy voy a escribir casos de prueba.","Today I'm going to write test cases."],["No tengo bloqueos.","I don't have any blockers."],["Estoy bloqueado por un error en el servidor.","I'm blocked by an error on the server."]]],
+ ['Slack y mails cortos',[["Hola equipo, buen día.","Hi team, good morning."],["¿Podés repetir, por favor?","Could you repeat that, please?"],["Gracias por tu ayuda.","Thanks for your help."],["Te escribo por el ticket de ayer.","I'm writing about yesterday's ticket."]]],
+ ['Reportar problemas',[["Voy a reportar el bug en Jira.","I'm going to report the bug in Jira."],["Estos son los pasos para reproducir el error.","These are the steps to reproduce the error."],["El error aparece cuando hago clic en Enviar.","The error appears when I click Submit."],["Adjunto una captura de pantalla.","I'm attaching a screenshot."]]]]},
+{k:'B1',t:'Equipo y Salesforce',d:'Mails profesionales, Agentforce y reuniones',ls:[
+ ['Mails y Slack',[["Les escribo para dar una actualización.","I'm writing to give you an update."],["Quedo atento a tus comentarios.","I look forward to your feedback."],["¿Me podés pasar los criterios de aceptación?","Could you send me the acceptance criteria?"],["Necesito más información sobre el requisito.","I need more information about the requirement."]]],
+ ['Salesforce y Agentforce',[["Probé el flujo en el entorno Sandbox.","I tested the flow in the Sandbox environment."],["El agente respondió con información incorrecta.","The agent answered with incorrect information."],["Voy a probar cómo responde el agente.","I'm going to test how the agent responds."],["Encontré un error en la configuración del agente.","I found an error in the agent configuration."]]],
+ ['Reuniones',[["Terminé las pruebas de regresión.","I finished the regression tests."],["Creo que deberíamos revisar este caso.","I think we should review this case."],["¿Podemos hablar de la prioridad de este bug?","Can we talk about the priority of this bug?"],["Voy a avisar al equipo apenas lo confirme.","I'll let the team know as soon as I confirm it."]]]]},
+{k:'B2',t:'Entrevistas',d:'Hablar de tu experiencia, tus fortalezas y hacer preguntas',ls:[
+ ['Contar tu perfil',[["Tengo experiencia en testing manual y estoy aprendiendo automatización.","I have experience in manual testing and I'm learning automation."],["Me capacito en Agentforce, la plataforma de agentes de IA de Salesforce.","I'm training in Agentforce, Salesforce's AI agent platform."],["Busco un puesto remoto en una empresa internacional.","I'm looking for a remote position at an international company."],["Mi mayor fortaleza es la atención al detalle.","My biggest strength is attention to detail."]]],
+ ['Explicar tu trabajo',[["Priorizo las pruebas según el riesgo.","I prioritize tests based on risk."],["Si encuentro un defecto crítico, aviso al equipo de inmediato.","If I find a critical defect, I notify the team immediately."],["Escribo los pasos, el resultado esperado y el resultado real.","I write the steps, the expected result and the actual result."],["Trabajo bien bajo presión y cumplo con los plazos.","I work well under pressure and meet deadlines."]]],
+ ['Preguntas al final',[["¿Cómo es un día típico en el equipo de QA?","What does a typical day look like for the QA team?"],["Estoy disponible para empezar en dos semanas.","I'm available to start in two weeks."],["¿El puesto es 100% remoto?","Is the position 100% remote?"],["¿Cuáles son los próximos pasos del proceso?","What are the next steps in the process?"]]]]}
+];
+function lvPool(li){var a=[];LV[li].ls.forEach(function(l){l[1].forEach(function(x){a.push(x[1])})});return a}
+function scramble(s){var w=s.split(' ');if(w.length<4)return w.slice().reverse().join(' ');var i=1+Math.floor(Math.random()*(w.length-3)),t=w[i];w[i]=w[i+1];w[i+1]=t;return w.join(' ')}
+function distract(en,pool){var others=pool.filter(function(x){return x!==en});var a=pick(others),b=scramble(en);if(b===en)b=en.split(' ').reverse().join(' ');return [a,b]}
+
+/* ---------- glosario (Módulo 3) ---------- */
+var GL={
+"bug":["error o defecto en un programa","bag","I found a bug in the login page.","Encontré un bug en la página de login."],
+"test case":["caso de prueba: pasos y resultado esperado","test keis","I wrote ten test cases for the checkout.","Escribí diez casos de prueba para el pago."],
+"regression testing":["pruebas de regresión: verificar que lo que andaba siga andando","rigréshon testing","We run regression testing before every release.","Hacemos pruebas de regresión antes de cada release."],
+"blocker":["bloqueo: algo que te impide avanzar","blóker","I have a blocker: the test server is down.","Tengo un bloqueo: el servidor de pruebas está caído."],
+"sprint":["ciclo corto de trabajo, de 1 a 2 semanas","sprint","We will fix this bug in the next sprint.","Vamos a arreglar este bug en el próximo sprint."],
+"ticket":["tarea o reporte dentro de Jira","tíket","I created a ticket for the payment error.","Creé un ticket para el error de pago."],
+"deploy":["publicar el código en un entorno","diplói","The team will deploy the fix tonight.","El equipo va a publicar el arreglo esta noche."],
+"release":["versión que sale a los usuarios","rilís","The new release has two critical fixes.","La nueva versión tiene dos arreglos críticos."],
+"staging":["entorno de pruebas previo a producción","stéiying","I tested the feature in staging.","Probé la funcionalidad en staging."],
+"flaky test":["test inestable: a veces pasa y a veces falla","fléiki test","This flaky test fails every third run.","Este test inestable falla cada tres ejecuciones."],
+"assertion":["verificación que compara resultado esperado y real","asérshon","The assertion failed because the title was empty.","La verificación falló porque el título estaba vacío."],
+"requirement":["requisito: lo que el sistema debe hacer","rikuáirment","The requirement is not clear to me.","El requisito no me queda claro."],
+"acceptance criteria":["criterios de aceptación: condiciones para dar algo por terminado","akséptans craitíria","Please share the acceptance criteria for this story.","Pasame los criterios de aceptación de esta historia."],
+"defect":["defecto: un bug confirmado","dífect","I reported a critical defect in checkout.","Reporté un defecto crítico en el pago."],
+"severity":["gravedad: qué tan grave es un bug","severiti","The severity of this bug is high.","La gravedad de este bug es alta."],
+"priority":["prioridad: qué se arregla primero","praióriti","This bug has high priority.","Este bug tiene prioridad alta."],
+"environment":["entorno: dev, staging o producción","enváironment","The bug only happens in the test environment.","El bug solo pasa en el entorno de pruebas."],
+"sandbox":["entorno de pruebas aislado de Salesforce","sándbox","I tested the flow in the sandbox.","Probé el flujo en el sandbox."],
+"agent":["agente: en Agentforce, un asistente de IA que hace tareas","éiyent","I'm testing how the agent answers customers.","Estoy probando cómo el agente responde a los clientes."],
+"prompt":["instrucción o pregunta que le das a la IA","prompt","I changed the prompt to get a clearer answer.","Cambié el prompt para obtener una respuesta más clara."],
+"topic":["tema: grupo de tareas que un agente puede manejar en Agentforce","tópic","Each topic covers one type of customer question.","Cada tema cubre un tipo de pregunta de cliente."],
+"action":["acción: algo que el agente puede hacer","ákshon","The agent runs an action to check the order.","El agente ejecuta una acción para revisar el pedido."],
+"org":["organización: tu cuenta de Salesforce","org","I logged in to the test org.","Entré a la org de pruebas."],
+"flow":["flujo automatizado en Salesforce","flou","The flow creates a case automatically.","El flujo crea un caso automáticamente."],
+"backlog":["lista de tareas pendientes","báclog","We added the bug to the backlog.","Agregamos el bug al backlog."],
+"standup":["reunión diaria corta del equipo","stánd-ap","I'll share this in tomorrow's standup.","Voy a compartir esto en la reunión de mañana."],
+"pull request":["pedido para unir cambios de código","pul riquést","I reviewed the pull request this morning.","Revisé el pull request esta mañana."],
+"commit":["guardar un cambio en el código","comít","Each commit has a short message.","Cada commit tiene un mensaje corto."],
+"test plan":["plan de pruebas","test plan","The test plan covers login and checkout.","El plan de pruebas cubre login y pago."],
+"smoke test":["prueba rápida de lo esencial","smouk test","I ran a smoke test after the deploy.","Hice una prueba rápida después del deploy."],
+"workaround":["solución alternativa temporal","uérkaraund","There is a workaround until the fix is ready.","Hay una solución alternativa hasta que esté el arreglo."],
+"rollback":["volver a la versión anterior","róulbak","We did a rollback after the failed release.","Hicimos un rollback después del release fallido."],
+"hotfix":["arreglo urgente","jótfix","We shipped a hotfix for the login error.","Publicamos un arreglo urgente para el error de login."],
+"edge case":["caso límite o poco común","edge keis","An empty name is an edge case.","Un nombre vacío es un caso límite."],
+"coverage":["cobertura: cuánto se probó","cóverech","Our test coverage is still low.","Nuestra cobertura de pruebas todavía es baja."],
+"steps to reproduce":["pasos para reproducir el error","steps tu ripródius","Please add the steps to reproduce.","Agregá los pasos para reproducir el error."],
+"expected result":["resultado esperado","ikspéctid risólt","The expected result is a success message.","El resultado esperado es un mensaje de éxito."],
+"actual result":["resultado real","áctual risólt","The actual result is a blank page.","El resultado real es una página en blanco."],
+"feature":["funcionalidad","fíchar","I'm testing the new search feature.","Estoy probando la nueva función de búsqueda."]
+};
+function findGL(q){var k=norm(q);if(!k)return null;
+  if(GL[k])return [k,GL[k]];var s=k.replace(/s$/,'');if(GL[s])return [s,GL[s]];
+  if(k.length>=4){var f=Object.keys(GL).filter(function(g){return g.indexOf(k)>-1||k.indexOf(g)>-1})[0];if(f)return [f,GL[f]]}
+  return null}
+
+/* ---------- escenarios de llamada (Módulo 2) ---------- */
+var SC=[
+{id:'daily',title:'Daily Meeting',sub:'Con Sarah, tu líder de QA',who:'Sarah',role:'QA Lead',ring:'Tenés una Daily Meeting',turns:[
+ {say:"Good morning, Maxi! Let's start the daily. What did you do yesterday?",es:"¡Buen día, Maxi! Empecemos la daily. ¿Qué hiciste ayer?",model:"Yesterday I tested the login page and I found two bugs.",must:[['yesterday'],['test','found','wrote','review','work','check','run']],wrong:["Tomorrow I will to sleep all day.","Yesterday I am testing bug the pages."]},
+ {say:"Great. And what are you going to do today?",es:"Genial. ¿Y qué vas a hacer hoy?",model:"Today I'm going to write test cases for the new feature.",must:[['today'],['test','write','run','review','automat','verify','check']],wrong:["Today I am go to the yesterday feature.","I do cases test write today new."]},
+ {say:"Do you have any blockers?",es:"¿Tenés algún bloqueo?",model:"Yes, I'm blocked because the test environment is down.",must:[['blocked','blocker','stuck','no ','not','issue','problem','down','nothing']],wrong:["Yes, I am block because environment is not down.","Blockers are very delicious today."]},
+ {say:"Okay, can you create a ticket for that bug?",es:"Bueno, ¿podés crear un ticket para ese bug?",model:"Sure, I will create a ticket in Jira right now.",must:[['sure','yes','okay','ok','will','create','ticket','jira']],wrong:["No, ticket is create me not.","Sure, I will creates a jira ticket of now right."]},
+ {say:"Thanks, Maxi. Talk to you later!",es:"Gracias, Maxi. ¡Hablamos luego!",model:"Thank you, see you later!",must:[['thank','bye','later','see']],wrong:["You are thank me see later.","Later I am thank you bye see."]}]},
+{id:'recruiter',title:'Llamada con reclutadora',sub:'Con Emma, de una empresa internacional',who:'Emma',role:'Recruiter',ring:'Emma te llama por una entrevista',turns:[
+ {say:"Hi Maxi, thanks for joining. Can you tell me a little about yourself?",es:"Hola Maxi, gracias por conectarte. ¿Podés contarme un poco sobre vos?",model:"I'm Maxi, a QA Tester from Argentina, and I'm learning Salesforce Agentforce.",must:[['i am','my name'],['qa','tester','testing']],wrong:["Me Maxi tester is from Argentina QA.","I am Maxi, I am learn Agentforce Salesforce of me."]},
+ {say:"Nice. What experience do you have in testing?",es:"Bien. ¿Qué experiencia tenés en testing?",model:"I have experience in manual testing, writing test cases and reporting bugs.",must:[['experience','test','manual','bug','case']],wrong:["I have experiences of test manual cases writing.","My experience is none, I am the bug."]},
+ {say:"Why do you want to work remotely with an international team?",es:"¿Por qué querés trabajar de forma remota con un equipo internacional?",model:"I want to grow professionally and learn from an international team.",must:[['want','like','because','grow','learn','team','work','experience']],wrong:["I want grow me professional and learns team.","Because the remotely international is want me."]},
+ {say:"When could you start?",es:"¿Cuándo podrías empezar?",model:"I can start in two weeks.",must:[['start','can','week','available','immediately','days','month']],wrong:["I can starting in two week of now.","Start I can weeks two the in."]},
+ {say:"Great, we will contact you soon. Thank you for your time.",es:"Genial, te vamos a contactar pronto. Gracias por tu tiempo.",model:"Thank you very much for your time. Have a nice day!",must:[['thank','bye','nice','day','time']],wrong:["Time your thank is very much me.","You have nice day of me thank."]}]}
+];
+var KW=['Manual testing','Test automation','Selenium','Cypress','Jira','Salesforce','Agentforce','API testing','Postman','SQL','Regression testing','Test cases','Agile','Scrum','Sandbox','Apex','JavaScript','Python','CI/CD','Bug reporting'];
+function buildInterview(text){
+  var low=text.toLowerCase(),found=KW.filter(function(k){return low.indexOf(k.toLowerCase())>-1}).slice(0,3);
+  if(!found.length)found=['Manual testing','Test cases'];
+  var line=(text.split('\n').map(function(s){return s.trim()}).filter(Boolean)[0]||'');
+  var role=(line.length<=60&&/[a-z]/i.test(line))?line:'';
+  var generic=["I don't know how to answer that.","Maybe I yesterday go to the question."];
+  var turns=[{say:"Hi "+S.name+", thanks for applying"+(role?" for the "+role+" role":"")+". Can you introduce yourself?",es:"Hola "+S.name+", gracias por postularte"+(role?" al puesto de "+role:"")+". ¿Podés presentarte?",model:"I'm "+S.name+", a QA Tester from Argentina, and I'm very interested in this position.",must:[['i am','my name'],['qa','tester','test']],wrong:["Me "+S.name+" is QA tester position interested very.",generic[0]]}];
+  found.forEach(function(k){turns.push({say:"This role requires "+k+". What is your experience with it?",es:"Este puesto pide "+k+". ¿Qué experiencia tenés con eso?",model:"I have experience with "+k+" and I'm learning more every day.",must:[['experience','learn','work','study','train','use','practice'],[norm(k).split(' ')[0]]],wrong:["I have experiences of "+k+" with me learning day.",generic[1]]})});
+  turns.push({say:"How do you report a bug to the team?",es:"¿Cómo reportás un bug al equipo?",model:"I write the steps to reproduce it, the expected result and the actual result.",must:[['step','reproduce','expected','actual','screenshot','ticket','jira']],wrong:["I report the bug with me eating the steps.",generic[0]]});
+  turns.push({say:"Why do you want this job?",es:"¿Por qué querés este trabajo?",model:"I want to grow in QA and work with an international team.",must:[['want','like','because','grow','learn','team','work','interest']],wrong:["I want job because grow QA me international.",generic[1]]});
+  turns.push({say:"Do you have any questions for us?",es:"¿Tenés alguna pregunta para nosotros?",model:"Yes, what does a typical day look like for the QA team?",must:[['what','how','when','team','yes','no ','question']],wrong:["Yes, I have the question of day typical.",generic[0]]});
+  return {id:'interview',title:'Entrevista para tu oferta',sub:role||'Oferta pegada',who:'Emma',role:'Recruiter',ring:'Emma te llama por tu entrevista',turns:turns,found:found}}
+
+/* ---------- Recreo Básquet y Agentforce ---------- */
+var HOOP=[["Nice shot!","¡Buen tiro!"],["Great pass!","¡Gran pase!"],["Pass the ball!","¡Pasala!"],["I'm open!","¡Estoy libre!"],["Good defense!","¡Buena defensa!"],["Switch!","¡Cambio de marca!"],["Screen left!","¡Pantalla a la izquierda!"],["Watch out!","¡Cuidado!"],["Your ball!","¡Es tuya!"],["Rebound!","¡Rebote!"],["Fast break!","¡Contraataque!"],["Time out!","¡Pedido de tiempo!"],["Good game!","¡Buen partido!"],["Can I join?","¿Puedo sumarme?"],["Let's run it again!","¡Juguemos otra!"],["Next game is ours!","¡El próximo es nuestro!"]];
+var PLAYS=[
+ {q:"Tu compañero metió un triple desde lejos.",a:"Nice shot!",w:["Bad luck!","Where is the ball?"],n:"Nice shot! = ¡Buen tiro!"},
+ {q:"Estás libre debajo del aro y querés la pelota.",a:"I'm open!",w:["Stop the game!","Sit down!"],n:"I'm open! = Estoy libre"},
+ {q:"Tu compañero le robó la pelota al rival.",a:"Good defense!",w:["Nice breakfast!","Bad pass!"],n:"Good defense! = ¡Buena defensa!"},
+ {q:"Querés que te pasen la pelota.",a:"Pass the ball!",w:["Eat the ball!","Close the door!"],n:"Pass the ball! = ¡Pasala!"},
+ {q:"Terminó el partido y saludás a todos.",a:"Good game!",w:["Good morning!","Good luck with homework!"],n:"Good game! = Buen partido"},
+ {q:"Hay que cambiar de marca con un compañero.",a:"Switch!",w:["Sleep!","Goodbye!"],n:"Switch! = Cambio de marca"},
+ {q:"Preguntás si te podés sumar al partido.",a:"Can I join?",w:["Can I eat?","Where is my phone?"],n:"Can I join? = ¿Puedo sumarme?"},
+ {q:"Tu compañero te dio una asistencia perfecta.",a:"Great pass!",w:["Great pizza!","Bad shot!"],n:"Great pass! = ¡Gran pase!"},
+ {q:"Querés avisar que viene un bloqueo.",a:"Screen left!",w:["Phone left!","Cold water!"],n:"Screen left! = Pantalla a la izquierda"},
+ {q:"Quieren jugar otro partido enseguida.",a:"Let's run it again!",w:["Let's go to sleep!","Let's close it!"],n:"Let's run it again! = ¡Juguemos otra!"}];
+var AF=[["Agentforce lets companies build AI agents on Salesforce.","Agentforce permite a las empresas crear agentes de IA en Salesforce."],["An agent works with topics and actions.","Un agente trabaja con temas y acciones."],["I test whether the agent gives the right answer.","Pruebo si el agente da la respuesta correcta."],["I check that the agent doesn't share private data.","Verifico que el agente no comparta datos privados."],["I write test cases for different customer questions.","Escribo casos de prueba para distintas preguntas de clientes."],["The agent should pass the case to a human when it is not sure.","El agente debería pasar el caso a una persona cuando no está seguro."]];
+var CVP=["Wrote and executed manual test cases for web features.","Reported bugs with clear steps, screenshots and expected results.","Training in Salesforce Agentforce (in progress).","Took part in daily meetings with remote teams."];
+
+/* ---------- navegación ---------- */
+var TABS=[['home','Inicio','home'],['calls','Llamadas','phone'],['dict','Diccionario','book'],['hoop','Recreo','ball'],['job','Trabajo','brief']];
+var tab='home',JT='af';
+function nav(){$('#navin').innerHTML=TABS.map(function(t){return '<button data-a="tab" data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'" aria-label="'+t[1]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>'}).join('')}
+function render(){var v={home:viewHome,calls:viewCalls,dict:viewDict,hoop:viewHoop,job:viewJob}[tab]();$('#view').innerHTML=v;nav();}
+function setTab(t){tab=t;render();window.scrollTo(0,0)}
+
+/* ---------- Inicio ---------- */
+function viewHome(){
+  var p=Math.min(1,dayPts()/60),C=2*Math.PI*36;
+  var h='<div class="card goal"><svg class="ring" viewBox="0 0 90 90" role="img" aria-label="Meta diaria"><circle class="bg" cx="45" cy="45" r="36"/><circle class="fg" cx="45" cy="45" r="36" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p)).toFixed(1)+'"/><text x="45" y="52" text-anchor="middle">'+dayPts()+'</text></svg>'+
+   '<div class="grow"><h2>¡Hola, '+esc(S.name)+'!</h2><p class="mut">Meta de hoy: 60 puntos. Con 10 minutos alcanza.</p><p class="mut">Racha: '+streakNow()+' '+(streakNow()===1?'día':'días')+' seguidos.</p></div></div>';
+  if(S.offers.length&&S.remind&&S.lastPractice!==today()){var o=S.offers[0];
+    h+='<div class="banner"><b>Salió un trabajo para vos</b><span>Tenés guardada la oferta "'+esc(o.title)+'". ¿Practicamos la entrevista?</span><button class="btn cy sm" data-a="orun" data-i="0">Practicar ahora</button></div>'}
+  h+='<button class="card switch" data-a="bus" aria-pressed="'+S.bus+'"><span class="sw '+(S.bus?'on':'')+'"></span><span class="grow"><b>Modo colectivo</b><br><span class="mut">Solo opciones A, B o C. No hace falta hablar.</span></span></button>';
+  h+='<h3>Elegí tu nivel</h3>';
+  LV.forEach(function(L,li){var d=L.ls.filter(function(_,si){return S.done[li+'-'+si]}).length,pc=Math.round(100*d/L.ls.length);
+    h+='<details class="lvl"'+(li===(S._open||0)?' open':'')+'><summary><span class="lk">'+L.k+'</span><span class="grow"><b>'+esc(L.t)+'</b><br><span class="mut">'+esc(L.d)+'</span><span class="bar2" style="display:block"><i style="width:'+pc+'%"></i></span></span></summary><div class="lessons">';
+    L.ls.forEach(function(l,si){var ok=S.done[li+'-'+si];h+='<button class="les" data-a="lesson" data-li="'+li+'" data-si="'+si+'"><span class="grow"><b>'+esc(l[0])+'</b><br><span class="mut">4 ejercicios · cambian entre elegir, escribir y hablar</span></span>'+(ok?'<span class="ok">'+ic('check')+'</span>':'')+'</button>'});
+    h+='</div></details>'});
+  return h}
+
+/* ---------- Lecciones ---------- */
+var L=null,TY=['choice','speak','write'];
+function openOv(dark){var o=$('#ov');o.className='ov'+(dark?' dark':'');o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;return o}
+function closeOv(){var o=$('#ov');o.hidden=true;o.innerHTML='';document.body.style.overflow='';
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  try{if(Mic.d&&Mic.d.active())Mic.d.stop().catch(function(){})}catch(e){}
+  Mic.cur=null;if(C&&C.timer)clearInterval(C.timer);C=null;L=null;Q=null;render()}
+function openLesson(li,si){var ls=LV[li].ls[si];
+  L={li:li,si:si,pool:lvPool(li),queue:shuffle(ls[1].map(function(x){return {es:x[0],en:x[1],retry:false}})),idx:0,ok:0,miss:0,pts:0,off:Math.floor(Math.random()*3),force:false};
+  openOv(false);renderLesson()}
+function topbar(pct,tag){return '<div class="ov-top"><button class="ibtn" data-a="closeov" aria-label="Cerrar">'+ic('x')+'</button><div class="prog"><i style="width:'+pct+'%"></i></div><span class="pill">'+esc(tag)+'</span></div>'}
+function renderLesson(){
+  if(!L.queue.length)return finishLesson();
+  var it=L.queue[0],type=(S.bus||L.force||it.retry)?'choice':TY[(L.idx+L.off)%3];
+  L.it=it;L.type=type;L.done=false;
+  var pct=Math.round(100*L.idx/(L.idx+L.queue.length)),h='<div class="ov-in">'+topbar(pct,LV[L.li].k+' · '+LV[L.li].ls[L.si][0]);
+  if(type==='choice'){var d=distract(it.en,L.pool);L.opts=shuffle([{t:it.en,ok:true},{t:d[0],ok:false},{t:d[1],ok:false}]);
+    h+='<p class="mut">Elegí la frase correcta en inglés</p><p class="big">'+esc(it.es)+'</p><div class="opts">'+L.opts.map(function(o,i){return '<button class="opt" data-a="pick" data-i="'+i+'"><b>'+'ABC'[i]+'</b><span>'+esc(o.t)+'</span></button>'}).join('')+'</div>'}
+  else if(type==='write'){h+='<p class="mut">Escribilo en inglés</p><p class="big">'+esc(it.es)+'</p><div id="slot"></div>'}
+  else{h+='<p class="mut">Decilo en voz alta (o escribilo)</p><p class="en">'+esc(it.en)+'</p><div class="row"><button class="btn ghost sm" data-a="say" data-t="'+esc(it.en)+'">'+ic('spk','s')+' Escuchar</button></div><p class="mut">'+esc(it.es)+'</p><div id="slot"></div><button class="lnk" data-a="tochoice">Estoy en el colectivo: prefiero elegir opciones</button>'}
+  h+='<div id="fb"></div></div>';
+  $('#ov').innerHTML=h;$('#ov').scrollTop=0;
+  if(type==='write'||type==='speak'){var thr=type==='write'?.85:.75;
+    var box=ansBox({mic:type==='speak',ph:type==='write'?'Escribí la frase en inglés':'Escribí lo que dijiste',mark:function(t){return markExp(t,it.en).html},submit:function(t){lessonResult(markExp(t,it.en).ratio>=thr)}});
+    $('#slot').appendChild(box)}
+  if(type==='speak')setTimeout(function(){say(it.en)},250)}
+function lessonResult(ok){if(L.done)return;L.done=true;var it=L.it;L.queue.shift();
+  if(ok){L.ok++;var p=it.retry?5:10;L.pts+=p;addPts(p)}else{L.miss++;if(!it.retry)L.queue.push({es:it.es,en:it.en,retry:true})}
+  L.idx++;
+  $('#fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'¡Muy bien! +'+(it.retry?5:10)+' puntos':'Casi. Así se dice:')+'</div><div class="enline"><span class="grow en">'+esc(it.en)+'</span><button class="ibtn" data-a="say" data-t="'+esc(it.en)+'" aria-label="Escuchar">'+ic('spk')+'</button></div><button class="btn" data-a="lnext">Siguiente</button>';
+  var b=$('#fb .btn');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})}
+function finishLesson(){var key=L.li+'-'+L.si;S.done[key]=1;addPts(20);save();
+  var acc=Math.round(100*L.ok/Math.max(1,L.ok+L.miss)),nl=L.si+1<LV[L.li].ls.length?[L.li,L.si+1]:(L.li+1<LV.length?[L.li+1,0]:null);
+  $('#ov').innerHTML='<div class="ov-in">'+topbar(100,'Lección completa')+'<div class="card" style="display:flex;flex-direction:column;gap:10px"><h2>¡Lección completa!</h2><p>Sumaste <b>'+(L.pts+20)+' puntos</b> (20 de bonus por terminar).</p><p class="mut">Acertaste '+L.ok+' de '+(L.ok+L.miss)+' intentos ('+acc+'%).</p></div>'+
+   (nl?'<button class="btn" data-a="lesson2" data-li="'+nl[0]+'" data-si="'+nl[1]+'">Seguir con: '+esc(LV[nl[0]].ls[nl[1]][0])+'</button>':'')+'<button class="btn ghost" data-a="closeov">Volver al inicio</button></div>'}
+function lessonPick(i){if(L.done)return;var o=L.opts[i];
+  $$('#ov .opt').forEach(function(b,j){b.disabled=true;if(L.opts[j].ok)b.classList.add('good');else if(j===i)b.classList.add('bad')});
+  lessonResult(o.ok)}
+
+/* ---------- Llamadas ---------- */
+var C=null,Q=null;
+function viewCalls(){
+  var h='<h2>Simulador de llamadas</h2><p class="lead">Es una práctica simulada: la persona que llama es virtual. Si te equivocás, la llamada se pausa, te muestro la frase correcta, la repetís y apretás "Continuar llamada".</p><div class="card mut" id="micstat">'+micText()+'</div>';
+  SC.forEach(function(s){h+='<div class="card cardlist"><div class="row"><span class="av" style="width:44px;height:44px;font-size:1.1rem">'+s.who[0]+'</span><div class="grow"><b>'+esc(s.title)+'</b><br><span class="mut">'+esc(s.sub)+'</span></div></div><button class="btn" data-a="call" data-id="'+s.id+'">Recibir llamada</button></div>'});
+  h+='<button class="btn ghost" data-a="notif">Probar la notificación (aparece en 5 segundos)</button>';
+  if(S.reports.length){h+='<h3>Tus últimas llamadas</h3>';S.reports.forEach(function(r){h+='<div class="card"><b>'+esc(r.title)+'</b> <span class="mut">· '+esc(r.date)+'</span><p class="mut">Pronunciación '+r.pron+'% · Vocabulario '+r.vocab+'% · Fluidez '+r.flu+'%</p></div>'})}
+  return h}
+function startCall(sc){
+  var known=new Set(COMMON);
+  sc.turns.forEach(function(t){toks(t.model).forEach(function(w){known.add(w)});t.must.forEach(function(g){g.forEach(function(k){toks(k).forEach(function(w){known.add(w)})})});toks(t.say).forEach(function(w){known.add(w)})});
+  Object.keys(GL).forEach(function(k){toks(k).forEach(function(w){known.add(w)})});
+  ['qa','tester','bugs','bug','jira','agentforce','salesforce','argentina','maxi','testing','login','feature','team','remote','remotely','manual','automation','tested','found','reporting','writing','learning','growing','professionally','international'].forEach(function(w){known.add(w)});
+  C={sc:sc,i:0,phase:'ring',sec:0,stats:[],known:known,pause:null,timer:null,busy:false};
+  if(sc.id==='interview'){S.lastPractice=today();save()}
+  openOv(true);renderCall()}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function renderCall(){
+  var sc=C.sc,t=sc.turns[C.i],o=$('#ov'),h='';
+  if(C.phase==='ring'){
+    o.innerHTML='<div class="ov-in" style="justify-content:center;align-items:center;text-align:center;gap:18px"><span class="pill">Llamada simulada</span><div class="av ring-a" style="width:96px;height:96px;font-size:2.2rem">'+sc.who[0]+'</div><h2>'+esc(sc.who)+'</h2><p class="mut">'+esc(sc.role)+' · llamada entrante…</p><div class="ringbtns"><button class="round r" data-a="cdecl" aria-label="Rechazar">'+ic('end')+'</button><button class="round g" data-a="cans" aria-label="Atender">'+ic('phone')+'</button></div></div>';return}
+  if(C.phase==='talk'){
+    o.innerHTML='<div class="ov-in"><div class="ctop"><div class="av">'+sc.who[0]+'</div><div><b>'+esc(sc.who)+'</b><br><span class="mut">'+esc(sc.role)+' · '+(C.i+1)+' de '+sc.turns.length+'</span></div><div class="tm" id="tm">'+fmt(C.sec)+'</div></div>'+
+     '<div class="bub"><p class="en">'+esc(t.say)+'</p><div class="row wrapr"><button class="btn ghost sm" data-a="say" data-t="'+esc(t.say)+'">'+ic('spk','s')+' Escuchar otra vez</button><button class="btn ghost sm" data-a="ces">Ver traducción</button></div><p class="mut" id="es" hidden>'+esc(t.es)+'</p></div>'+
+     '<div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Tu turno: respondé en inglés</b><div id="slot"></div><button class="lnk" data-a="cchoice">Estoy en el colectivo: elegir A, B o C</button></div>'+
+     '<button class="hang" data-a="chang">Colgar</button></div>';
+    if(S.bus)cchoice(); else mountCallBox();
+    setTimeout(function(){if(C&&C.phase==='talk')say(t.say)},200);return}
+  if(C.phase==='pause'){
+    o.innerHTML='<div class="ov-in"><span class="pbadge">'+ic('pause','s')+' LLAMADA EN PAUSA</span><p class="mut">Dijiste:</p><div class="said">'+C.pause.html+'</div><p class="mut">Se dice así:</p><div class="fix">'+esc(t.model)+'</div><div class="row"><button class="btn ghost sm" data-a="say" data-t="'+esc(t.model)+'">'+ic('spk','s')+' Escuchar</button></div><p class="mut">Ahora repetila vos:</p><div id="slot"></div><p id="pmsg" class="mut"></p><button class="lnk" data-a="cskip">Ya la leí, quiero seguir</button><button class="btn" id="cont" data-a="ccont" disabled>Continuar llamada</button></div>';
+    var box=ansBox({ph:'Escribí o decí la frase correcta',mark:function(x){return markExp(x,t.model).html},submit:function(x){C.pause.tries++;
+      var r=markExp(x,t.model).ratio;
+      if(r>=.7||C.pause.tries>=3){$('#pmsg').textContent=r>=.7?'¡Eso! Quedó bien. Ya podés continuar.':'Seguimos igual. Practicala más tarde.';$('#cont').disabled=false;$('#cont').scrollIntoView({block:'nearest'})}
+      else{$('#pmsg').textContent='Casi. Mirá las palabras en rojo y probá otra vez.';box.unlock()}}});
+    $('#slot').appendChild(box);say(t.model,.85);return}
+  if(C.phase==='report')renderReport()}
+function mountCallBox(){var t=C.sc.turns[C.i];
+  var box=ansBox({ph:'Escribí tu respuesta en inglés',mark:function(x){return markKnown(x,C.known).html},submit:function(x){callSubmit(x)}});
+  $('#slot').appendChild(box)}
+function cchoice(){var t=C.sc.turns[C.i];C.opts=shuffle([{t:t.model,ok:true},{t:t.wrong[0],ok:false},{t:t.wrong[1],ok:false}]);
+  $('#slot').innerHTML='<div class="opts">'+C.opts.map(function(o,i){return '<button class="opt" data-a="cpick" data-i="'+i+'" style="color:var(--ink)"><b>'+'ABC'[i]+'</b><span>'+esc(o.t)+'</span></button>'}).join('')+'</div>'}
+function evalTurn(t,text){var n=norm(text)+' ',kw=t.must.every(function(g){return g.some(function(k){return new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(n)})});
+  var m=markKnown(text,C.known);return {kw:kw,m:m,ok:kw&&m.total>=3&&m.good/Math.max(1,m.total)>=.6}}
+function callSubmit(text){if(!C||C.busy)return;var t=C.sc.turns[C.i],e=evalTurn(t,text);
+  C.cur={good:e.m.good,total:e.m.total,bad:e.m.bad,kw:e.kw};
+  if(e.ok){C.stats.push({paused:false,good:e.m.good,total:e.m.total,kw:true,bad:e.m.bad,model:t.model});C.busy=true;
+    setTimeout(function(){if(!C)return;C.busy=false;nextTurn()},1100)}
+  else{C.busy=true;setTimeout(function(){if(!C)return;C.busy=false;C.pause={tries:0,html:e.m.html};C.phase='pause';renderCall()},900)}}
+function nextTurn(){C.i++;if(C.i>=C.sc.turns.length){C.phase='report';finishReport()}else{C.phase='talk';renderCall()}}
+function finishReport(){var s=C.stats,tg=0,tt=0,kwOk=0,np=0,bad={},fix=[];
+  s.forEach(function(x){tg+=x.good;tt+=x.total;if(x.kw)kwOk++;if(!x.paused)np++;(x.bad||[]).forEach(function(w){bad[w]=1});if(x.paused)fix.push(x.model)});
+  var n=Math.max(1,s.length);C.rep={pron:Math.round(100*tg/Math.max(1,tt)),vocab:Math.round(100*kwOk/n),flu:Math.round(100*np/n),tg:tg,tt:tt,bad:Object.keys(bad).slice(0,6),fix:fix};
+  addPts(30);S.reports.unshift({title:C.sc.title,date:new Date().toLocaleDateString('es-AR'),pron:C.rep.pron,vocab:C.rep.vocab,flu:C.rep.flu});S.reports=S.reports.slice(0,6);save();
+  if(C.timer){clearInterval(C.timer);C.timer=null}renderCall()}
+function meter(l,v,sub){var c=v>=75?'#43D699':(v>=50?'#FFB547':'#FF7479');return '<div class="meter"><div class="top"><span>'+l+'</span><span>'+v+'%</span></div><div class="tr"><i style="width:'+v+'%;background:'+c+'"></i></div><span class="mut">'+sub+'</span></div>'}
+function renderReport(){var r=C.rep,tips=[];
+  if(r.pron<75)tips.push('Pronunciación: escuchá la frase modelo y repetila despacio, palabra por palabra.');
+  if(r.vocab<75)tips.push('Vocabulario: repasá las palabras clave de cada pregunta en Mi diccionario.');
+  if(r.flu<75)tips.push('Fluidez: practicá las frases en la lección para responder sin pausas.');
+  if(!tips.length)tips.push('¡Muy buena llamada! Probá otra con una situación distinta.');
+  var h='<div class="ov-in"><div class="ctop"><div class="av">'+C.sc.who[0]+'</div><div><b>Informe de la llamada</b><br><span class="mut">'+esc(C.sc.title)+' · '+fmt(C.sec)+' · +30 puntos</span></div></div>'+
+   '<div class="card" style="display:flex;flex-direction:column;gap:14px">'+meter('Pronunciación',r.pron,'Palabras claras: '+r.tg+' de '+r.tt)+meter('Vocabulario',r.vocab,'Usaste las palabras clave en '+Math.round(r.vocab*C.sc.turns.length/100)+' de '+C.sc.turns.length+' respuestas')+meter('Fluidez',r.flu,'Respuestas sin pausar la llamada: '+Math.round(r.flu*C.sc.turns.length/100)+' de '+C.sc.turns.length)+'</div>'+
+   '<div class="card"><b>Qué mejorar</b><ul class="todo" style="margin-top:8px">'+tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+
+   (r.fix.length?'<li>Frases para repasar:<br>'+r.fix.map(function(x){return '<i>'+esc(x)+'</i>'}).join('<br>')+'</li>':'')+
+   (r.bad.length?'<li>Palabras a revisar: '+r.bad.map(esc).join(', ')+'</li>':'')+'</ul></div>'+
+   '<button class="btn" data-a="cagain">Repetir esta llamada</button><button class="btn ghost" data-a="closeov">Volver</button></div>';
+  $('#ov').innerHTML=h}
+
+/* ---------- Diccionario (Módulo 3) ---------- */
+var D={cur:null,rev:null};
+function viewDict(){
+  var h='<h2>Mi diccionario</h2><p class="lead">Escribí una palabra o frase que no entiendas y la guardo para repasar.</p>'+
+   '<form id="dform" class="row"><input id="dq" class="inp" type="text" placeholder="Ej: blocker, flaky test, sandbox" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Buscar</button></form><div id="dres"></div>';
+  h+='<div class="row"><h3 class="grow">Mis palabras ('+S.saved.length+')</h3>'+(S.saved.length?'<button class="btn sm" data-a="drev">Repasar</button>':'')+'</div>';
+  if(!S.saved.length)h+='<p class="mut">Todavía no guardaste ninguna. Buscá una palabra y tocá "Guardar".</p>';
+  S.saved.forEach(function(w,i){h+='<div class="card word"><div class="row"><span class="wt grow">'+esc(w.w)+'</span><button class="ibtn" data-a="say" data-t="'+esc(w.w)+'" aria-label="Escuchar">'+ic('spk')+'</button><button class="ibtn" data-a="ddel" data-i="'+i+'" aria-label="Borrar">'+ic('x')+'</button></div><span class="mut">'+esc(w.es)+'</span></div>'});
+  return h}
+function wordCard(w,saved){return '<div class="card word"><div class="row"><span class="wt grow">'+esc(w.w)+'</span><button class="ibtn" data-a="say" data-t="'+esc(w.w)+'" aria-label="Escuchar">'+ic('spk')+'</button></div>'+
+  '<div><span class="pill">Significado</span><p>'+esc(w.es)+'</p></div><div><span class="pill">Se lee</span><p>"'+esc(w.pron)+'"</p></div>'+
+  '<div class="ex"><span class="pill">Ejemplo de programación</span><div class="enline" style="margin-top:6px"><span class="grow">'+esc(w.en)+'</span><button class="ibtn" data-a="say" data-t="'+esc(w.en)+'" aria-label="Escuchar ejemplo">'+ic('spk')+'</button></div><p class="mut">'+esc(w.esEx)+'</p></div>'+
+  (saved?'<span class="fb good">Guardada para repasar</span>':'<button class="btn" data-a="dsave">Guardar para repasar</button>')+'</div>'}
+function dictShow(w){D.cur=w;var saved=S.saved.some(function(x){return x.w===w.w});$('#dres').innerHTML=wordCard(w,saved)}
+async function lookup(q){q=q.trim().slice(0,60);if(!q)return;var r=$('#dres'),g=findGL(q);
+  if(g){dictShow({w:g[0],es:g[1][0],pron:g[1][1],en:g[1][2],esEx:g[1][3]});return}
+  r.innerHTML='<div class="card mut">Buscando "'+esc(q)+'"…</div>';
+  try{var sample=(window.claude&&claude.use)?await claude.use('sample'):null;
+    if(!sample){r.innerHTML='<div class="card">Esa palabra no está en mi lista de términos de testing, QA, Salesforce y Agentforce. Probá con otra o revisá cómo está escrita.</div>';return}
+    var cleaned=q.replace(/["\\]/g,'');
+    var d=await sample.json('Sos profesor de inglés para un tester de QA argentino principiante. Explicá el término en inglés "'+cleaned+'" usado en programación, testing/QA o Salesforce. Respondé SOLO un JSON con esta forma: {"word":"término en inglés","es":"significado simple en español rioplatense, máximo 15 palabras","pron":"cómo se lee con sílabas del español, por ejemplo: bag","en":"ejemplo corto en inglés de programación o testing","esEx":"traducción al español del ejemplo"}. Si no es una palabra o frase en inglés, respondé {"error":"no_es_ingles"}.',{modelTier:'quick'});
+    if(!d||d.error||!d.es){r.innerHTML='<div class="card">No pude explicar "'+esc(q)+'". Revisá cómo está escrita y probá de nuevo.</div>';return}
+    dictShow({w:String(d.word||q).slice(0,60),es:String(d.es).slice(0,200),pron:String(d.pron||'').slice(0,60),en:String(d.en||'').slice(0,200),esEx:String(d.esEx||'').slice(0,200)})}
+  catch(e){var c=e&&e.code;r.innerHTML='<div class="card">'+(c==='not_granted'?'No diste permiso para la búsqueda ampliada. Las palabras de mi lista siguen funcionando.':c==='rate_limited'?'Hiciste muchas búsquedas seguidas. Probá de nuevo en un rato.':'No pude buscar esa palabra ahora. Probá de nuevo.')+'</div>'}}
+function openReview(){D.rev={list:shuffle(S.saved),i:0,show:false,ok:0};openOv(false);renderReview()}
+function renderReview(){var R=D.rev,o=$('#ov');
+  if(R.i>=R.list.length){addPts(R.ok*2);o.innerHTML='<div class="ov-in">'+topbar(100,'Repaso')+'<div class="card"><h2>¡Repaso terminado!</h2><p>Sabías '+R.ok+' de '+R.list.length+'. Sumaste '+(R.ok*2)+' puntos.</p></div><button class="btn" data-a="closeov">Volver</button></div>';return}
+  var w=R.list[R.i];o.innerHTML='<div class="ov-in">'+topbar(Math.round(100*R.i/R.list.length),'Repaso')+'<div class="card word"><span class="wt">'+esc(w.w)+'</span>'+(R.show?'<p>'+esc(w.es)+'</p><p class="mut">Se lee: "'+esc(w.pron)+'"</p><div class="ex">'+esc(w.en)+'</div>':'<p class="mut">¿Te acordás qué significa?</p>')+'<button class="btn ghost sm" data-a="say" data-t="'+esc(w.w)+'">'+ic('spk','s')+' Escuchar</button></div>'+
+   (R.show?'<div class="row"><button class="btn ghost grow" data-a="rno">Repasar de nuevo</button><button class="btn grow" data-a="rok">La sabía</button></div>':'<button class="btn" data-a="rshow">Ver significado</button>')+'</div>'}
+
+/* ---------- Recreo Básquet (Módulo 4) ---------- */
+function viewHoop(){
+  var h='<div class="hoop-hero">'+ic('ball')+'<div><h2>Recreo Básquet</h2><p style="opacity:.85">Un descanso después de lo serio. Sin presión, solo para divertirte.</p></div></div>';
+  h+='<button class="btn" data-a="quiz">Jugadas de cancha (elegí qué decir)</button><h3>Frases para la cancha</h3><div class="cardlist">';
+  HOOP.forEach(function(p,i){h+='<div class="card phrase"><div class="t"><b>'+esc(p[0])+'</b><br><span class="mut">'+esc(p[1])+'</span></div><button class="ibtn" data-a="say" data-t="'+esc(p[0])+'" aria-label="Escuchar">'+ic('spk')+'</button><button class="btn sm ghost" data-a="practice" data-en="'+esc(p[0])+'" data-es="'+esc(p[1])+'">Decilo</button></div>'});
+  return h+'</div>'}
+function openQuiz(){Q={list:shuffle(PLAYS).slice(0,6),i:0,ok:0,done:false};openOv(false);renderQuiz()}
+function renderQuiz(){if(Q.i>=Q.list.length){addPts(Q.ok*5);$('#ov').innerHTML='<div class="ov-in">'+topbar(100,'Recreo')+'<div class="card"><h2>¡Buen partido!</h2><p>Acertaste '+Q.ok+' de '+Q.list.length+' jugadas. Sumaste '+(Q.ok*5)+' puntos.</p></div><button class="btn" data-a="quiz">Jugar otra ronda</button><button class="btn ghost" data-a="closeov">Volver</button></div>';return}
+  var p=Q.list[Q.i];Q.done=false;Q.opts=shuffle([{t:p.a,ok:true},{t:p.w[0],ok:false},{t:p.w[1],ok:false}]);
+  $('#ov').innerHTML='<div class="ov-in">'+topbar(Math.round(100*Q.i/Q.list.length),'Jugada '+(Q.i+1))+'<p class="mut">¿Qué decís en esta jugada?</p><p class="big">'+esc(p.q)+'</p><div class="opts">'+Q.opts.map(function(o,i){return '<button class="opt" data-a="qpick" data-i="'+i+'"><b>'+'ABC'[i]+'</b><span>'+esc(o.t)+'</span></button>'}).join('')+'</div><div id="fb"></div></div>'}
+function openPractice(en,es){PR={en:en,es:es};openOv(false);
+  $('#ov').innerHTML='<div class="ov-in">'+topbar(0,'Decilo')+'<p class="mut">Escuchá y repetí</p><p class="en">'+esc(en)+'</p><p class="mut">'+esc(es)+'</p><div class="row"><button class="btn ghost sm" data-a="say" data-t="'+esc(en)+'">'+ic('spk','s')+' Escuchar</button></div><div id="slot"></div><div id="fb"></div></div>';
+  var box=ansBox({ph:'Escribí lo que dijiste',mark:function(t){return markExp(t,en).html},submit:function(t){var r=markExp(t,en).ratio,ok=r>=.7;if(ok)addPts(5);
+    $('#fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'¡Eso! +5 puntos':'Casi. Mirá lo que está en rojo y probá de nuevo.')+'</div><button class="btn ghost" data-a="retry2">Probar otra vez</button><button class="btn" data-a="closeov">Listo</button>'}});
+  $('#slot').appendChild(box);say(en)}
+var PR={en:'',es:''};
+
+/* ---------- Trabajo (Módulo 5) ---------- */
+function viewJob(){
+  var tabs=[['af','Agentforce'],['cv','Perfil y CV'],['offer','Oferta'],['alert','Alertas']];
+  var h='<h2>Agentforce y buscar trabajo</h2><div class="subtabs">'+tabs.map(function(t){return '<button data-a="jtab" data-j="'+t[0]+'" class="'+(JT===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+  if(JT==='af'){h+='<p class="lead">Frases para hablar de lo que estás aprendiendo. Escuchalas y decilas en voz alta: son las que vas a usar en una entrevista.</p><div class="cardlist">';
+    AF.forEach(function(p){h+='<div class="card"><p class="en" style="font-size:1.05rem">'+esc(p[0])+'</p><p class="mut">'+esc(p[1])+'</p><div class="row" style="margin-top:8px"><button class="ibtn" data-a="say" data-t="'+esc(p[0])+'" aria-label="Escuchar">'+ic('spk')+'</button><button class="btn sm ghost" data-a="practice" data-en="'+esc(p[0])+'" data-es="'+esc(p[1])+'">Decilo</button></div></div>'});
+    h+='</div><h3>Palabras clave</h3><div class="row wrapr">'+['agent','topic','action','prompt','org','sandbox','flow'].map(function(w){return '<button class="btn sm ghost" data-a="dlook" data-w="'+w+'">'+w+'</button>'}).join('')+'</div>'}
+  if(JT==='cv'){var c=S.cv,o=cvOut();
+    h+='<p class="lead">Armá tu perfil en inglés. Usá solo lo que sea verdad en tu caso.</p><div class="card cardlist" id="cvf"><div class="field"><label for="cvh">Titular</label><input id="cvh" class="inp" data-cv="headline" value="'+esc(c.headline)+'"></div><div class="field"><label for="cvc">Ciudad</label><input id="cvc" class="inp" data-cv="city" value="'+esc(c.city)+'"></div><div class="field"><label for="cvs">Habilidades (separadas por coma)</label><input id="cvs" class="inp" data-cv="skills" value="'+esc(c.skills)+'"></div></div><div id="cvout">'+cvHTML(o)+'</div>'+
+     '<h3>Frases para tu CV</h3><div class="cardlist">'+CVP.map(function(p){return '<div class="card phrase"><div class="t">'+esc(p)+'</div><button class="btn sm ghost" data-a="practice" data-en="'+esc(p)+'" data-es="Practicá decirla">Decilo</button></div>'}).join('')+'</div>'}
+  if(JT==='offer'){h+='<p class="lead">Pegá el texto de una oferta de trabajo y armo una entrevista con preguntas para ese puesto.</p><div class="card cardlist"><textarea id="otext" class="ta" placeholder="Pegá acá la oferta (título del puesto arriba de todo)"></textarea><div class="row wrapr"><button class="btn" data-a="oint">Hacer la entrevista</button><button class="btn ghost" data-a="osave">Guardar oferta</button></div></div>';
+    if(S.offers.length){h+='<h3>Ofertas guardadas</h3>';S.offers.forEach(function(o,i){h+='<div class="card row"><div class="grow"><b>'+esc(o.title)+'</b><br><span class="mut">'+esc(o.date)+'</span></div><button class="btn sm" data-a="orun" data-i="'+i+'">Practicar</button><button class="ibtn" data-a="odel" data-i="'+i+'" aria-label="Borrar">'+ic('x')+'</button></div>'})}}
+  if(JT==='alert'){h+='<p class="lead">Desde esta pantalla no puedo buscar trabajos por mi cuenta. Cuando encuentres una oferta, guardala en la pestaña Oferta y te lo recuerdo en Inicio.</p><button class="card switch" data-a="remind"><span class="sw '+(S.remind?'on':'')+'"></span><span class="grow"><b>Recordarme practicar</b><br><span class="mut">Aviso en Inicio cuando tenés una oferta guardada.</span></span></button><h3>Así se ve un aviso (ejemplo)</h3><div class="banner"><b>Salió un trabajo para vos</b><span>QA Tester Jr. (Remote) · Ejemplo de aviso. ¿Practicamos la entrevista?</span><button class="btn cy sm" data-a="jtab" data-j="offer">Pegar una oferta real</button></div>'}
+  return h}
+function cvOut(){var c=S.cv,sk=c.skills.split(',').map(function(s){return s.trim()}).filter(Boolean);
+  return {headline:c.headline,about:'QA Tester based in '+c.city+', training in Salesforce Agentforce. I write clear test cases, report bugs with the steps to reproduce them, and communicate well with remote teams. I practice professional English every day and I am looking for a remote QA opportunity.',skills:'Skills: '+sk.join(' · ')}}
+function cvHTML(o){return [['Titular',o.headline,'h'],['Acerca de mí',o.about,'a'],['Habilidades',o.skills,'s']].map(function(x){return '<div class="card cardlist"><div class="row"><b class="grow">'+x[0]+'</b><button class="btn sm ghost" data-a="copy" data-k="'+x[2]+'">'+ic('copy','s')+' Copiar</button></div><div class="out">'+esc(x[1])+'</div></div>'}).join('')}
+function copyText(t,btn){var done=function(m){var o=btn.innerHTML;btn.textContent=m;setTimeout(function(){btn.innerHTML=o},1400)};
+  var fb=function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done('Copiado')}catch(e){done('Seleccioná y copiá')}ta.remove()};
+  try{navigator.clipboard.writeText(t).then(function(){done('Copiado')},fb)}catch(e){fb()}}
+
+/* ---------- notificación ---------- */
+function showNotif(id){var sc=SC.filter(function(s){return s.id===id})[0]||SC[0];if(C)return;var t=$('#toast');
+  t.innerHTML='<button class="round g" data-a="cnotif" data-id="'+sc.id+'" aria-label="Atender">'+ic('phone')+'</button><div class="grow"><b>'+esc(sc.ring)+'</b><br><span style="opacity:.8;font-size:.9rem">Llamada simulada de '+esc(sc.who)+'</span></div><button class="ibtn" data-a="ndis" aria-label="Descartar" style="background:#232C5E;color:#fff">'+ic('x')+'</button>';t.hidden=false}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,d=b.dataset;
+  switch(a){
+   case 'tab':setTab(d.t);break;
+   case 'bus':S.bus=!S.bus;save();render();break;
+   case 'lesson':case 'lesson2':S._open=+d.li;openLesson(+d.li,+d.si);break;
+   case 'closeov':closeOv();break;
+   case 'pick':lessonPick(+d.i);break;
+   case 'tochoice':L.force=true;renderLesson();L.force=false;break;
+   case 'lnext':renderLesson();break;
+   case 'say':say(d.t);break;
+   case 'call':startCall(SC.filter(function(s){return s.id===d.id})[0]);break;
+   case 'notif':b.textContent='La notificación aparece en 5 segundos…';setTimeout(function(){showNotif('daily');render()},5000);break;
+   case 'cnotif':$('#toast').hidden=true;startCall(SC.filter(function(s){return s.id===d.id})[0]);break;
+   case 'ndis':$('#toast').hidden=true;break;
+   case 'cans':C.phase='talk';C.timer=setInterval(function(){if(C&&C.phase==='talk'){C.sec++;var m=$('#tm');if(m)m.textContent=fmt(C.sec)}},1000);renderCall();break;
+   case 'cdecl':closeOv();break;
+   case 'ces':var es=$('#es');if(es)es.hidden=!es.hidden;break;
+   case 'cchoice':cchoice();break;
+   case 'cpick':if(C.busy)break;var o=C.opts[+d.i],t=C.sc.turns[C.i];
+      $$('#ov .opt').forEach(function(x,j){x.disabled=true;if(C.opts[j].ok)x.classList.add('good');else if(j===+d.i)x.classList.add('bad')});
+      C.busy=true;
+      if(o.ok){C.stats.push({paused:false,good:toks(t.model).length,total:toks(t.model).length,kw:true,bad:[],model:t.model});setTimeout(function(){if(!C)return;C.busy=false;nextTurn()},900)}
+      else{setTimeout(function(){if(!C)return;C.busy=false;C.pause={tries:0,html:toks(o.t).map(function(w){return wspan(w,false)}).join(' ')};C.cur={good:0,total:toks(o.t).length,bad:toks(o.t),kw:false};C.phase='pause';renderCall()},900)}
+      break;
+   case 'chang':if(C.timer)clearInterval(C.timer);if(C.stats.length){C.phase='report';finishReport()}else closeOv();break;
+   case 'ccont':var tt=C.sc.turns[C.i],cu=C.cur||{good:0,total:1,bad:[],kw:false};
+      C.stats.push({paused:true,good:cu.good,total:cu.total,kw:cu.kw,bad:cu.bad,model:tt.model});nextTurn();break;
+   case 'cskip':$('#cont').disabled=false;break;
+   case 'cagain':var s=C.sc;if(C.timer)clearInterval(C.timer);C=null;startCall(s);break;
+   case 'dsave':if(D.cur&&!S.saved.some(function(x){return x.w===D.cur.w})){S.saved.unshift({w:D.cur.w,es:D.cur.es,pron:D.cur.pron,en:D.cur.en,esEx:D.cur.esEx});save();addPts(2);var y=window.scrollY;render();dictShow(D.cur);window.scrollTo(0,y)}break;
+   case 'ddel':S.saved.splice(+d.i,1);save();render();break;
+   case 'drev':openReview();break;
+   case 'rshow':D.rev.show=true;renderReview();break;
+   case 'rok':D.rev.ok++;D.rev.i++;D.rev.show=false;renderReview();break;
+   case 'rno':D.rev.i++;D.rev.show=false;renderReview();break;
+   case 'dlook':setTab('dict');$('#dq').value=d.w;lookup(d.w);break;
+   case 'quiz':openQuiz();break;
+   case 'qpick':if(Q.done)break;Q.done=true;var qo=Q.opts[+d.i],p=Q.list[Q.i];if(qo.ok)Q.ok++;Q.i++;
+      $$('#ov .opt').forEach(function(x,j){x.disabled=true;if(Q.opts[j].ok)x.classList.add('good');else if(j===+d.i)x.classList.add('bad')});
+      $('#fb').innerHTML='<div class="fb '+(qo.ok?'good':'bad')+'">'+(qo.ok?'¡Eso! Buena jugada.':'Casi, no pasa nada.')+'</div><div class="enline"><span class="grow">'+esc(p.n)+'</span><button class="ibtn" data-a="say" data-t="'+esc(p.a)+'" aria-label="Escuchar">'+ic('spk')+'</button></div><button class="btn" data-a="qnext">Siguiente jugada</button>';break;
+   case 'qnext':renderQuiz();break;
+   case 'practice':openPractice(d.en,d.es);break;
+   case 'retry2':openPractice(PR.en,PR.es);break;
+   case 'jtab':JT=d.j;if(tab!=='job')tab='job';render();break;
+   case 'remind':S.remind=!S.remind;save();render();break;
+   case 'copy':var co=cvOut();copyText({h:co.headline,a:co.about,s:co.skills}[d.k],b);break;
+   case 'oint':var ot=($('#otext').value||'').trim();if(ot.length<20){b.textContent='Pegá primero el texto de la oferta';break}startCall(buildInterview(ot.slice(0,3000)));break;
+   case 'osave':var ox=($('#otext').value||'').trim();if(ox.length<20){b.textContent='Pegá primero el texto de la oferta';break}
+      var ln=ox.split('\n').map(function(s){return s.trim()}).filter(Boolean)[0]||'Oferta';S.offers.unshift({title:ln.slice(0,60),text:ox.slice(0,3000),date:new Date().toLocaleDateString('es-AR')});S.offers=S.offers.slice(0,8);save();render();break;
+   case 'orun':startCall(buildInterview(S.offers[+d.i].text));break;
+   case 'odel':S.offers.splice(+d.i,1);save();render();break;
+  }});
+document.addEventListener('submit',function(e){if(e.target.id==='dform'){e.preventDefault();lookup($('#dq').value)}});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.cv;if(k){S.cv[k]=e.target.value;save();$('#cvout').innerHTML=cvHTML(cvOut())}});
+
+chips();render();
+setTimeout(function(){if(!C&&$('#ov').hidden&&tab==='home')showNotif('daily')},7000);
+window.__T={norm:norm,toks:toks,markExp:markExp,findGL:findGL,buildInterview:buildInterview,SC:SC,LV:LV};
+})();
+</script>
+
+</body>
+</html>
